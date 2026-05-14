@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<title>Bambu A1 Mini — Print Fix Cheat Sheet</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: #0a0a0a; color: #f5f5f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; min-height: 100vh; }
+  body { padding: 20px 16px 60px; max-width: 600px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #222; }
+  header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  header p { color: #888; font-size: 13px; margin-top: 6px; }
+  .topic { background: #141414; border: 1px solid #222; border-radius: 14px; margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s; }
+  .topic.open { border-color: #f59e0b; }
+  .topic-header { display: flex; align-items: center; padding: 18px 18px; cursor: pointer; user-select: none; gap: 14px; }
+  .topic-header:active { background: #1a1a1a; }
+  .icon { font-size: 26px; flex-shrink: 0; width: 36px; text-align: center; }
+  .topic-title { font-size: 16px; font-weight: 600; flex: 1; }
+  .chevron { color: #666; font-size: 14px; transition: transform 0.2s; }
+  .topic.open .chevron { transform: rotate(90deg); color: #f59e0b; }
+  .topic-body { display: none; padding: 0 18px 20px 18px; border-top: 1px solid #222; padding-top: 16px; }
+  .topic.open .topic-body { display: block; }
+  .fix { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid #f59e0b; }
+  .fix:last-child { margin-bottom: 0; }
+  .fix-title { font-weight: 600; font-size: 14px; color: #fbbf24; margin-bottom: 4px; }
+  .fix-detail { font-size: 14px; line-height: 1.5; color: #d4d4d4; }
+  .fix-detail code { background: #222; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #fbbf24; }
+  .quick { background: #1a1a1a; padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 13px; color: #a3a3a3; }
+  .quick strong { color: #f5f5f5; }
+  footer { text-align: center; margin-top: 30px; color: #555; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🖨️ Bambu A1 Mini</h1>
+  <p>Tap a topic — get the fix.</p>
+</header>
+
+<div class="topic" data-id="lines">
+  <div class="topic-header">
+    <span class="icon">📏</span>
+    <span class="topic-title">Visible print lines</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Drop layer height</div>
+      <div class="fix-detail">Quality tab → <code>Layer height: 0.12mm</code> for smooth, 0.20mm everyday.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">More wall loops</div>
+      <div class="fix-detail">Quality tab → <code>Wall loops: 3</code> (default is 2). Hides surface artefacts.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Slow the outer wall</div>
+      <div class="fix-detail">Speed tab → <code>Outer wall: 80 mm/s</code>. Slower = smoother.</div>
+    </div>
+    <div class="quick">⚡ <strong>Quickest win:</strong> change layer height to 0.12mm.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="supports">
+  <div class="topic-header">
+    <span class="icon">🌳</span>
+    <span class="topic-title">Ugly support scars</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Use Tree supports</div>
+      <div class="fix-detail">Support tab → <code>Type: Tree (auto)</code>. Way less scarring than Normal.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Increase Z distance</div>
+      <div class="fix-detail">Support tab → <code>Top Z distance: 0.2mm</code> (try 0.25mm for cleaner break).</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Paint supports manually</div>
+      <div class="fix-detail">Top toolbar → <code>Support painting</code>. Only paint where overhangs are steeper than 45°.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Turn supports OFF if you can</div>
+      <div class="fix-detail">Re-orient the model so steep overhangs face up. No supports = no scars.</div>
+    </div>
+    <div class="quick">⚡ <strong>Quickest win:</strong> Tree (auto) + Z distance 0.25mm.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="orientation">
+  <div class="topic-header">
+    <span class="icon">🔄</span>
+    <span class="topic-title">Model orientation</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Pretty face up or sideways</div>
+      <div class="fix-detail">Down-facing surfaces always look rough. Rotate so the visible side faces up.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Flat side down</div>
+      <div class="fix-detail">Best bed adhesion, usually means no supports needed.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Use Auto-orient</div>
+      <div class="fix-detail">Right-click model → <code>Auto orient</code>. Good starting point, then tweak manually.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Minimise overhangs steeper than 45°</div>
+      <div class="fix-detail">If a face overhangs more than 45° it needs support OR a re-orient.</div>
+    </div>
+    <div class="quick">⚡ <strong>Rule:</strong> orientation matters more than any slicer setting.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="seam">
+  <div class="topic-header">
+    <span class="icon">📍</span>
+    <span class="topic-title">Zit / blob on the side</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Move the seam to the back</div>
+      <div class="fix-detail">Quality → Precision → <code>Seam position: Back</code> or <code>Aligned</code>.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Outer wall first</div>
+      <div class="fix-detail">Quality → <code>Outer wall first: ON</code>. Cleaner surface, hides start-of-layer marks.</div>
+    </div>
+    <div class="quick">⚡ The zit is where each layer starts — control it, don't fight it.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="stringing">
+  <div class="topic-header">
+    <span class="icon">🕸️</span>
+    <span class="topic-title">Stringing / hairs</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Dry your filament</div>
+      <div class="fix-detail">Open >2 weeks = wet filament = stringing. Use a filament dryer or oven at 45°C for 4hrs.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Adjust retraction</div>
+      <div class="fix-detail">Filament settings → <code>Retraction length: 0.8mm</code> for A1 Mini direct drive.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Lower nozzle temp 5°C</div>
+      <div class="fix-detail">If still stringing, drop temp by 5°C from default.</div>
+    </div>
+    <div class="quick">⚡ <strong>Quickest win:</strong> dry your filament. 90% of stringing is moisture.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="warping">
+  <div class="topic-header">
+    <span class="icon">📐</span>
+    <span class="topic-title">Warping / corners lifting</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Enable Brim</div>
+      <div class="fix-detail">Other tab → <code>Brim type: Outer</code>, <code>Width: 5mm</code>. Holds corners down.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Clean the bed</div>
+      <div class="fix-detail">Wipe with isopropyl alcohol before every print. Oils kill adhesion.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Bed mesh calibration</div>
+      <div class="fix-detail">If banding/warping is constant, run manual bed mesh from printer screen.</div>
+    </div>
+    <div class="quick">⚡ Brim is your friend for tall thin prints.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="infill">
+  <div class="topic-header">
+    <span class="icon">🧱</span>
+    <span class="topic-title">Surface ghosting / infill showing through</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Change infill pattern</div>
+      <div class="fix-detail">Strength tab → <code>Infill pattern: Gyroid</code>. No directional ghosting.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">More top layers</div>
+      <div class="fix-detail">Strength tab → <code>Top shell layers: 5</code> (default 3). Hides infill underneath.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Less infill, not more</div>
+      <div class="fix-detail"><code>Infill: 15%</code> for looks. Higher infill = more chance of showing through.</div>
+    </div>
+    <div class="quick">⚡ Gyroid + 5 top layers fixes 95% of surface ghosting.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="ringing">
+  <div class="topic-header">
+    <span class="icon">👻</span>
+    <span class="topic-title">Ghosting / ringing (echoes near edges)</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Slow outer wall</div>
+      <div class="fix-detail">Speed tab → <code>Outer wall: 60-80 mm/s</code>. Less vibration = no echoes.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Lower acceleration</div>
+      <div class="fix-detail">Speed tab → <code>Outer wall acceleration: 1000 mm/s²</code>.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Check printer is on solid surface</div>
+      <div class="fix-detail">Wobbly desk = ringing. A1 Mini is lightweight, vibration matters.</div>
+    </div>
+    <div class="quick">⚡ <strong>Quickest win:</strong> drop outer wall speed to 60.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="preview">
+  <div class="topic-header">
+    <span class="icon">👁️</span>
+    <span class="topic-title">Before you hit print</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Slice & check Preview tab</div>
+      <div class="fix-detail">Top toolbar → <code>Preview</code>. Scrub the layer slider top to bottom.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Look for floating bits</div>
+      <div class="fix-detail">Anything in mid-air needs support or re-orientation.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Check seam position</div>
+      <div class="fix-detail">Look for the dotted line on each layer — that's where the zit goes.</div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Check estimated time</div>
+      <div class="fix-detail">If something says 14hrs on a small part, you've got too much support or wrong infill.</div>
+    </div>
+    <div class="quick">⚡ If preview looks wrong, the print will be wrong.</div>
+  </div>
+</div>
+
+<div class="topic" data-id="golden">
+  <div class="topic-header">
+    <span class="icon">⭐</span>
+    <span class="topic-title">Golden settings (smooth print preset)</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="topic-body">
+    <div class="fix">
+      <div class="fix-title">Layer height</div>
+      <div class="fix-detail"><code>0.12mm</code></div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Wall loops</div>
+      <div class="fix-detail"><code>3</code></div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Outer wall speed</div>
+      <div class="fix-detail"><code>80 mm/s</code></div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Infill</div>
+      <div class="fix-detail"><code>15% Gyroid</code></div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Supports</div>
+      <div class="fix-detail"><code>Tree (auto)</code>, Z distance <code>0.2mm</code></div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Seam</div>
+      <div class="fix-detail"><code>Back</code> or <code>Aligned</code></div>
+    </div>
+    <div class="fix">
+      <div class="fix-title">Top layers</div>
+      <div class="fix-detail"><code>5</code></div>
+    </div>
+    <div class="quick">💎 Save this as a custom process profile — name it <strong>"Smooth"</strong>.</div>
+  </div>
+</div>
+
+<footer>
+  Tap any topic to expand. Save this page to your home screen for offline use.
+</footer>
+
+<script>
+  document.querySelectorAll('.topic-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const topic = header.parentElement;
+      const wasOpen = topic.classList.contains('open');
+      document.querySelectorAll('.topic').forEach(t => t.classList.remove('open'));
+      if (!wasOpen) topic.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
